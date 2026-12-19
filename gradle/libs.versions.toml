@@ -1,11 +1,11 @@
 [versions]
-spring-boot = "4.2.0"
+spring-boot = "4.2.1"
 mybatis = "3.6.0"
 mybatis-spring = "4.1.0"
 mybatis-boot = "4.1.0"
 guava = "33.8.0-jre"
 fesod = "2.1.0-incubating"
-redisson = "4.8.0"
+redisson = "4.9.0"
 curator = "5.9.0"
 asciidoctor-jvm = "5.2.0"
 browscap-java = "1.5.1"
@@ -21,7 +21,7 @@ spring-javaformat = "0.0.48"
 okhttp = "5.5.1"
 spotbugs-annotations = "4.10.5"
 maven-publish-plugins = "0.37.0"
-checkstyle = "14.4.0"
+checkstyle = "14.5.0"
 
 [libraries]
 okhttp-bom = { group = "com.squareup.okhttp3", name = "okhttp-bom", version.ref = "okhttp" }
@@ -33,7 +33,7 @@ mybatis = { group = "org.mybatis", name = "mybatis", version.ref = "mybatis" }
 #redisson-all
 redisson-starter = { group = "org.redisson", name = "redisson-spring-boot-starter", version.ref = "redisson" }
 redisson = { group = "org.redisson", name = "redisson", version.ref = "redisson" }
-redisson-spring-data = { group = "org.redisson", name = "redisson-spring-data-41", version.ref = "redisson" }
+redisson-spring-data = { group = "org.redisson", name = "redisson-spring-data-42", version.ref = "redisson" }
 
 guava = { group = "com.google.guava", name = "guava", version.ref = "guava" }
 fesod-sheet = { group = "org.apache.fesod", name = "fesod-sheet", version.ref = "fesod" }

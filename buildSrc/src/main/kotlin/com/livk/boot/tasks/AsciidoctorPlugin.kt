@@ -63,10 +63,20 @@ abstract class AsciidoctorPlugin : Plugin<Project> {
 					}
 					output("asciidoctorj", "spring")
 				}
+				create("notes") {
+					sourceSet {
+						setSourceDir(docsDir.dir("asciidoctor"))
+						sources {
+							include("release-notes.adoc")
+						}
+					}
+					output("asciidoctorj", "spring")
+				}
 			}
 		}
 
 		val asciidoctorSpring = project.tasks.named("asciidoctorSpring")
+		val asciidoctorNotes = project.tasks.named("asciidoctorNotesSpring")
 		val docVersion = project.provider { project.version.toString().removeSuffix("-SNAPSHOT") }
 		val docsSeriesDir = docVersion.map { versionText ->
 			versionText.split('.').take(2).joinToString(separator = ".", postfix = ".x")
@@ -75,7 +85,7 @@ abstract class AsciidoctorPlugin : Plugin<Project> {
 		project.tasks.register("asciidoctorSync", Copy::class.java) {
 			group = "documentation"
 			description = "Publishes Asciidoctor Spring HTML into docs/<major.minor.x>/"
-			dependsOn(asciidoctorSpring)
+			dependsOn(asciidoctorSpring, asciidoctorNotes)
 			duplicatesStrategy = DuplicatesStrategy.INCLUDE
 			into(docsDir)
 			from(asciidoctorSpring) {
@@ -85,6 +95,11 @@ abstract class AsciidoctorPlugin : Plugin<Project> {
 			from(docsDir.file("img/banner-logo-copy.svg")) {
 				into("img")
 				rename { "banner-logo.svg" }
+			}
+
+			from(asciidoctorNotes) {
+				include("release-notes.html")
+				filter(releaseNotesVersionFilter())
 			}
 
 			from(asciidoctorSpring) {
@@ -104,6 +119,23 @@ abstract class AsciidoctorPlugin : Plugin<Project> {
 
 			doLast {
 				renderDocsIndex(docsDir.asFile)
+			}
+		}
+	}
+
+	private fun releaseNotesVersionFilter(): (String) -> String {
+		var skippingDetails = false
+		return { line ->
+			if (!skippingDetails && line.contains("<div class=\"details\">")) {
+				skippingDetails = true
+				""
+			} else if (skippingDetails) {
+				if (line.contains("</div>")) {
+					skippingDetails = false
+				}
+				""
+			} else {
+				line
 			}
 		}
 	}
@@ -150,8 +182,7 @@ abstract class AsciidoctorPlugin : Plugin<Project> {
 					.sortedWith(compareByDescending(VERSION_COMPARATOR) { it.comparable })
 				if (versions.isEmpty()) {
 					null
-				}
-				else {
+				} else {
 					DocSeries(
 						label = dir.name,
 						comparable = parseSeries(dir.name),
@@ -179,8 +210,7 @@ $links
       </div>
     </section>
 """.trimEnd()
-			}
-			else {
+			} else {
 				"""
     <details class="version-series">
       <summary>

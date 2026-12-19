@@ -1,44 +1,135 @@
-image:https://github.com/livk-cloud/spring-boot-example/actions/workflows/ci.yml/badge.svg?branch=main["Build Status",link="https://github.com/livk-cloud/spring-boot-example/actions/workflows/ci.yml"]
-image:https://dl.circleci.com/status-badge/img/gh/livk-cloud/spring-boot-extension/tree/main.svg?style=svg["CircleCI",link="https://dl.circleci.com/status-badge/redirect/gh/livk-cloud/spring-boot-extension/tree/main"]
-image:https://img.shields.io/maven-central/v/io.github.livk-cloud/spring-extension-dependencies[link="https://mvnrepository.com/artifact/io.github.livk-cloud/spring-extension-dependencies"]
-image:https://deepwiki.com/badge.svg[Ask DeepWiki,link="https://deepwiki.com/livk-cloud/spring-boot-extension"]
-image:https://codecov.io/gh/livk-cloud/spring-boot-extension/branch/main/graph/badge.svg?token=OA6j1PHzsI["codecov",link="https://codecov.io/gh/livk-cloud/spring-boot-extension"]
+= Spring Boot Extension
 
-link:https://spring-boot-extension.netlify.app[Netlify文档] +
-link:https://livk-cloud.github.io/spring-boot-extension[Github文档] +
+image:https://github.com/livk-cloud/spring-boot-extension/actions/workflows/ci.yml/badge.svg?branch=main[Build Status,link=https://github.com/livk-cloud/spring-boot-extension/actions/workflows/ci.yml]
+image:https://dl.circleci.com/status-badge/img/gh/livk-cloud/spring-boot-extension/tree/main.svg?style=svg[CircleCI,link=https://dl.circleci.com/status-badge/redirect/gh/livk-cloud/spring-boot-extension/tree/main]
+image:https://img.shields.io/maven-central/v/io.github.livk-cloud/spring-extension-dependencies[Maven Central,link=https://mvnrepository.com/artifact/io.github.livk-cloud/spring-extension-dependencies]
+image:https://codecov.io/gh/livk-cloud/spring-boot-extension/branch/main/graph/badge.svg?token=OA6j1PHzsI[Codecov,link=https://codecov.io/gh/livk-cloud/spring-boot-extension]
 
-这是一个springboot与spring功能拓展 +
-整合多个第三方框架的starter集合 +
-使用第三方包基本覆盖最新版本 +
-MockMvc与WebclientTest测试覆盖大部分功能 +
-测试用例执行使用 https://github.com/testcontainers/testcontainers-java[testcontainers-java] +
-请使用JDK21+ ，测试用例运行需使用docker环境 +
+扩展 Spring Boot，补齐官方未覆盖的 starter，并提供一组常用工具类。第三方依赖尽量跟随上游当前版本。
 
-.*项目结构*
+文档：link:https://spring-boot-extension.netlify.app[Netlify] · link:https://livk-cloud.github.io/spring-boot-extension[GitHub Pages] · link:https://github.com/livk-cloud/spring-boot-extension-samples[示例]
 
-[source,text,indent=0]
+== 环境要求
+
+* 构建需要 JDK 21 及以上
+* 功能测试覆盖 MockMvc 与 WebTestClient
+* 测试依赖 https://github.com/testcontainers/testcontainers-java[Testcontainers]，运行前需要可用的 Docker
+
+业务项目建议先导入 BOM，再按需引入 starter。版本号见上方 Maven Central 徽章。
+
+.Maven
+[source,xml]
 ----
-|--spring-boot-example
-    |--buildSrc(Gradle自定义插件)
-    |--gradle/libs.versions.toml(gradle Catalog依赖管理)
-    |--spring-auto-service(SpringBoot自动装配文件生成器)
-    |--spring-boot-extension-autoconfigure(spring boot自动装配)
-    |--spring-boot-extension-starters(starter集合包)
-    |--spring-boot-extension-tests(测试用例集合)
-    |--spring-extension-bom(BOM)
-    |--spring-extension-commons(通用基础工具包)
-    |--spring-extension-context(拓展核心包)
-    |--spring-extension-dependencies(依赖版本管理)
-    |--spring-testcontainers-support(testcontainers测试工具包)
+<dependencyManagement>
+    <dependencies>
+        <dependency>
+            <groupId>io.github.livk-cloud</groupId>
+            <artifactId>spring-extension-dependencies</artifactId>
+            <version>${spring-extension.version}</version>
+            <scope>import</scope>
+            <type>pom</type>
+        </dependency>
+    </dependencies>
+</dependencyManagement>
 ----
 
-link:gradle.properties[项目信息] +
-link:gradle/libs.versions.toml[版本控制] +
-link:https://github.com/livk-cloud/spring-boot-extension-samples[示例详情] +
+.Gradle
+[source,kotlin]
+----
+dependencies {
+    implementation(platform("io.github.livk-cloud:spring-extension-dependencies:${version}"))
+}
+----
 
-== 其他支持
+== 项目结构
 
-link:https://www.jetbrains.com/?from=spring-boot-extension[JetBrains] - 感谢JetBrains对 spring-boot-extension项目的支持 +
-link:https://spring.io/[Spring] - Spring社区技术指导 +
-link:https://discuss.gradle.org/[Gradle Forums] - Gradle社区插件功能指导 +
-link:https://qm.qq.com/cgi-bin/qm/qr?k=7mqPb8JcXoDpFkk4Vx7CcFFrIXrIxbVE&jump_from=webapi&authKey=twOCFhCWeYIiP4DNWM91BjGcPXuxpWikyk2Dh+fFctht5xcvT9N8PUsVMUcKQvJf[QQ群:857146133] - 加入技术讨论
+[cols="2,3"]
+|===
+|模块 |职责
+
+|`buildSrc`
+|Gradle 自定义插件
+
+|`gradle/libs.versions.toml`
+|Gradle 版本目录
+
+|`spring-auto-service`
+|编译期生成 Spring Boot 自动装配文件、`spring.factories` 与 `aot.factories`
+
+|`spring-extension-commons`
+|通用工具、表达式、Jackson、HTTP 等基础能力
+
+|`spring-extension-context`
+|第三方组件与 Spring 的集成
+
+|`spring-boot-extension-module`
+|面向 Spring Boot 的自动配置
+
+|`spring-boot-extension-starters`
+|按功能拆分的 starter
+
+|`spring-extension-bom`
+|本项目模块的最小 BOM
+
+|`spring-extension-dependencies`
+|本项目与第三方依赖的版本管理
+
+|`spring-boot-extension-tests`
+|集成测试
+
+|`spring-testcontainers-support`
+|Testcontainers 与 Spring Boot service connection 的适配
+|===
+
+版本与坐标见 link:gradle.properties[gradle.properties]、link:gradle/libs.versions.toml[libs.versions.toml]。
+
+== Starter
+
+starter 会带上对应的自动配置，一般不必再手动引入底层模块。
+
+[cols="2,3"]
+|===
+|Starter |能力
+
+|`curator-spring-boot-starter`
+|Curator 客户端、`CuratorTemplate`、Actuator 健康检查
+
+|`disruptor-spring-boot-starter`
+|Disruptor 事件队列
+
+|`dynamic-datasource-spring-boot-starter`
+|动态数据源与切换
+
+|`fesod-spring-boot-starter`
+|Excel 导入导出，支持 MVC 与 WebFlux
+
+|`limit-spring-boot-starter`
+|基于 Redisson 的方法级限流
+
+|`distributed-lock-spring-boot-starter`
+|方法级分布式锁，实现可选 Redisson 或 Curator
+
+|`sequence-spring-boot-starter`
+|方法级分布式发号，支持雪花算法、数据库与 Redis
+
+|`mybatis-extension-boot-starter`
+|MyBatis 字段注入、SQL 耗时监控与 JSON 类型处理
+
+|`qrcode-spring-boot-starter`
+|二维码请求解析与响应渲染，支持 MVC 与 WebFlux
+
+|`redisson-spring-boot-starter`
+|`RedissonClient` 自动配置
+
+|`browscap-spring-boot-starter`
+|基于 BrowsCap 的 User-Agent 解析
+
+|`yauaa-spring-boot-starter`
+|基于 YAUAA 的 User-Agent 解析
+|===
+
+== 支持与交流
+
+* link:https://spring.io/[Spring]：Spring 社区的技术指导
+* link:https://discuss.gradle.org/[Gradle Forums]：Gradle 社区对插件功能的指导
+* link:https://qm.qq.com/cgi-bin/qm/qr?k=7mqPb8JcXoDpFkk4Vx7CcFFrIXrIxbVE&jump_from=webapi&authKey=twOCFhCWeYIiP4DNWM91BjGcPXuxpWikyk2Dh+fFctht5xcvT9N8PUsVMUcKQvJf[QQ 群 857146133]：技术讨论

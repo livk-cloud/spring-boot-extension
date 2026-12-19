@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 2.0.26">
+<title>发布说明</title>
+<link rel="stylesheet" href="css/site.css">
+<script src="js/setup.js"></script><script defer src="js/site.js"></script>
+
+</head>
+<body class="article toc2 toc-left"><div id="banner-container" class="container" role="banner">
+  <div id="banner" class="contained" role="banner">
+    <div id="switch-theme">
+      <input type="checkbox" id="switch-theme-checkbox" />
+      <label for="switch-theme-checkbox">Dark Theme</label>
+    </div>
+  </div>
+</div>
+<div id="tocbar-container" class="container" role="navigation">
+  <div id="tocbar" class="contained" role="navigation">
+    <button id="toggle-toc"></button>
+  </div>
+</div>
+<div id="main-container" class="container">
+  <div id="main" class="contained">
+    <div id="doc" class="doc">
+<div id="header">
+<h1>发布说明</h1>
+
+
+
+<div id="toc" class="toc2">
+<div id="toctitle">Table of Contents</div>
+<span id="back-to-index"><a href="index.html">Back to index</a></span><ul class="sectlevel1">
+<li><a href="#_2_1">2.1</a>
+<ul class="sectlevel2">
+<li><a href="#_2_1_4">2.1.4</a></li>
+<li><a href="#_2_1_3">2.1.3</a></li>
+<li><a href="#_2_1_2">2.1.2</a></li>
+<li><a href="#_2_1_1">2.1.1</a></li>
+<li><a href="#_2_1_0">2.1.0</a></li>
+</ul>
+</li>
+<li><a href="#_2_0">2.0</a>
+<ul class="sectlevel2">
+<li><a href="#_2_0_4">2.0.4</a></li>
+<li><a href="#_2_0_3">2.0.3</a></li>
+<li><a href="#_2_0_2">2.0.2</a></li>
+<li><a href="#_2_0_1">2.0.1</a></li>
+<li><a href="#_2_0_0">2.0.0</a></li>
+</ul>
+</li>
+<li><a href="#_1_5">1.5</a>
+<ul class="sectlevel2">
+<li><a href="#_1_5_5">1.5.5</a></li>
+<li><a href="#_1_5_4">1.5.4</a></li>
+<li><a href="#_1_5_3">1.5.3</a></li>
+<li><a href="#_1_5_2">1.5.2</a></li>
+<li><a href="#_1_5_1">1.5.1</a></li>
+<li><a href="#_1_5_0">1.5.0</a></li>
+</ul>
+</li>
+<li><a href="#_1_4">1.4</a>
+<ul class="sectlevel2">
+<li><a href="#_1_4_5">1.4.5</a></li>
+<li><a href="#_1_4_4">1.4.4</a></li>
+<li><a href="#_1_4_3">1.4.3</a></li>
+<li><a href="#_1_4_2">1.4.2</a></li>
+<li><a href="#_1_4_1">1.4.1</a></li>
+<li><a href="#_1_4_0">1.4.0</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<div id="content">
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>记录与文档站已发布版本一致，从 1.4.0 到 2.1.4。从旧版本升级时，先看目标版本的「从 x.y 升级」，再补看中间跳过的版本。</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_2_1"><a class="anchor" href="#_2_1"></a>2.1</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_2_1_4"><a class="anchor" href="#_2_1_4"></a>2.1.4</h3>
+<div class="paragraph">
+<p>发布日期：2026-12-19<br>
+<a href="2.1.x/spring-boot-extension-2.1.4.html">查看 2.1.4 文档</a></p>
+</div>
+<div class="sect3">
+<h4 id="_从_2_1_3_升级"><a class="anchor" href="#_从_2_1_3_升级"></a>从 2.1.3 升级</h4>
+<div class="paragraph">
+<p>可以从 2.1.3 直接升级。对外模块坐标保持不变。</p>
+</div>
+<div class="paragraph">
+<p>如果项目自己声明了 <code>redisson-spring-data-41</code>，需要改成 <code>redisson-spring-data-42</code>。通过本项目 BOM 或 <code>redisson-spring-boot-starter</code> 引入 Redisson 时，会自动带上新坐标。</p>
+</div>
+<div class="paragraph">
+<p>数据库发号的业务名最长 32 个字符。超过这个长度时，本版本会在取号前直接报错。</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_新特性"><a class="anchor" href="#_新特性"></a>新特性</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>新增 <code>sequence-spring-boot-starter</code>。引入后在配置类上声明 <code>@EnableSequence</code>，默认使用雪花算法；<code>spring.sequence.type=db</code> 或 <code>redis</code> 时再提供对应连接。</p>
+</li>
+<li>
+<p>新增 <code>@Seq</code>，可在方法返回值或 <code>long</code> / <code>Long</code> 参数缺失时补上分布式 id。</p>
+</li>
+<li>
+<p>新增 <code>SequenceProvider</code>，按业务名提供 <code>Sequence</code>。</p>
+</li>
+<li>
+<p>修复 <code>SpringSequenceRedisHelper</code> 长期占用 Redis 连接的问题。连接改为按命令借还。</p>
+</li>
+<li>
+<p>修复 H2 发号初始化使用 <code>MERGE</code> 时，并发请求可能覆盖已有号段的问题。</p>
+</li>
+<li>
+<p>修复注解切面在代理对象上无法解析最具体方法注解的问题。</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_依赖升级"><a class="anchor" href="#_依赖升级"></a>依赖升级</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Spring Boot 4.2.1</p>
+</li>
+<li>
+<p>Redisson 4.9.0</p>
+</li>
+<li>
+<p>Redisson Spring Data 适配模块切换为 <code>redisson-spring-data-42</code></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_2_1_3"><a class="anchor" href="#_2_1_3"></a>2.1.3</h3>
+<div class="paragraph">
+<p>发布日期：2026-11-20<br>
+<a href="2.1.x/spring-boot-extension-2.1.3.html">查看 2.1.3 文档</a></p>
+</div>
+<div class="sect3">
+<h4 id="_从_2_1_2_升级"><a class="anchor" href="#_从_2_1_2_升级"></a>从 2.1.2 升级</h4>
+<div class="sect4">
+<h5 id="_移除_redisearch"><a class="anchor" href="#_移除_redisearch"></a>移除 RediSearch</h5>
+<div class="paragraph">
+<p>本版本移除 RediSearch 模块和 <code>lettucemod</code> 依赖。2.1.2 中引入的 <code>ReactiveRedisSearchTemplate</code> 一并移除。仍在使用该模块的项目需要自行迁移搜索实现，不能只升级版本号。</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_请求头提取重命名"><a class="anchor" href="#_请求头提取重命名"></a>请求头提取重命名</h5>
+<div class="paragraph">
+<p><code>spring-extension-commons</code> 中的请求头提取方法已重命名，并补充了 Servlet 请求转换。直接调用旧方法名的代码需要同步修改。</p>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_新特性_2"><a class="anchor" href="#_新特性_2"></a>新特性</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>修复 Redis <code>setNx</code> 写入键值的逻辑。</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_依赖升级_2"><a class="anchor" href="#_依赖升级_2"></a>依赖升级</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Spring Boot 4.2.0</p>
+</li>
+<li>
+<p>MyBatis 3.6.0</p>
+</li>
+<li>
+<p>Yauaa 8.3.0</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_2_1_2"><a class="anchor" href="#_2_1_2"></a>2.1.2</h3>
+<div class="paragraph">
+<p>发布日期：2026-10-23<br>
+<a href="2.1.x/spring-boot-extension-2.1.2.html">查看 2.1.2 文档</a></p>
+</div>
+<div class="sect3">
+<h4 id="_从_2_1_1_升级"><a class="anchor" href="#_从_2_1_1_升级"></a>从 2.1.1 升级</h4>
+<div class="sect4">
+<h5 id="_fileutils_弃用"><a class="anchor" href="#_fileutils_弃用"></a>FileUtils 弃用</h5>
+<div class="paragraph">
+<p><code>FileUtils</code> 已弃用，替代类型是 <code>PathUtils</code>。</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_分布式锁工厂让路"><a class="anchor" href="#_分布式锁工厂让路"></a>分布式锁工厂让路</h5>
+<div class="paragraph">
+<p>当容器中已经存在 <code>DistLockFactory</code> Bean 时，自动配置不再注册锁工厂。需要保留自动配置工厂时，不要再声明同类型的 <code>DistLockFactory</code>。</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_mybatis_注入监控"><a class="anchor" href="#_mybatis_注入监控"></a>MyBatis 注入监控</h5>
+<div class="paragraph">
+<p>MyBatis 注入监控移除了 PageHelper 分页相关代码。</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_命名调整"><a class="anchor" href="#_命名调整"></a>命名调整</h5>
+<div class="ulist">
+<ul>
+<li>
+<p><code>SpringContextFunctionLoader</code> 重命名为 <code>SpringNamedFunctionLoader</code>。</p>
+</li>
+<li>
+<p>RediSearch 的 Bean 方法改为驼峰命名。</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_新特性_3"><a class="anchor" href="#_新特性_3"></a>新特性</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>新增 <code>ReactiveRedisSearchTemplate</code>，连接按订阅范围管理。</p>
+</li>
+<li>
+<p>新增 <code>ThreadLockContext</code>，按线程记录可重入锁持有情况。</p>
+</li>
+<li>
+<p><code>UserAgent</code> 改为组合实现。</p>
+</li>
+<li>
+<p>Disruptor 入参增加非空校验。</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_依赖升级_3"><a class="anchor" href="#_依赖升级_3"></a>依赖升级</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Spring Boot 4.1.2</p>
+</li>
+<li>
+<p>Redisson 4.8.0</p>
+</li>
+<li>
+<p>Fesod 2.1.0-incubating</p>
+</li>
+<li>
+<p>OkHttp 5.5.1</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_2_1_1"><a class="anchor" href="#_2_1_1"></a>2.1.1</h3>
+<div class="paragraph">
+<p>发布日期：2026-08-21<br>
+<a href="2.1.x/spring-boot-extension-2.1.1.html">查看 2.1.1 文档</a></p>
+</div>
+<div class="sect3">
+<h4 id="_从_2_1_0_升级"><a class="anchor" href="#_从_2_1_0_升级"></a>从 2.1.0 升级</h4>
+<div class="sect4">
+<h5 id="_移除_mapstruct_模块"><a class="anchor" href="#_移除_mapstruct_模块"></a>移除 MapStruct 模块</h5>
+<div class="paragraph">
+<p>本版本移除 MapStruct 相关模块。业务项目需要改为自行管理 MapStruct 依赖和映射。</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_分布式锁租约"><a class="anchor" href="#_分布式锁租约"></a>分布式锁租约</h5>
+<div class="paragraph">
+<p><code>@DistLock</code> 的 <code>leaseTime</code> 默认值已修正。此前依赖旧默认值的加锁时间需要重新确认。锁调用改为流式配置，并支持传入租约时间。</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_命名与_api"><a class="anchor" href="#_命名与_api"></a>命名与 API</h5>
+<div class="ulist">
+<ul>
+<li>
+<p><code>UserAgentHelper</code> 重命名为 <code>UserAgentDelegate</code>。</p>
+</li>
+<li>
+<p>表达式解析接口已收紧，直接实现旧接口的代码需要改写。</p>
+</li>
+<li>
+<p>二维码管理器接口已重构，默认图片格式改为 PNG。</p>
+</li>
+<li>
+<p>发号区间接口支持调用时传入步长和起始位置。</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_依赖升级_4"><a class="anchor" href="#_依赖升级_4"></a>依赖升级</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Spring Boot 4.1.1</p>
+</li>
+<li>
+<p>Redisson 4.7.0</p>
+</li>
+<li>
+<p>MyBatis Spring Boot 4.1.0</p>
+</li>
+<li>
+<p>Yauaa 8.2.0</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_2_1_0"><a class="anchor" href="#_2_1_0"></a>2.1.0</h3>
+<div class="paragraph">
+<p>发布日期：2026-06-11<br>
+<a href="2.1.x/spring-boot-extension-2.1.0.html">查看 2.1.0 文档</a></p>
+</div>
+<div class="sect3">
+<h4 id="_从_2_0_升级"><a class="anchor" href="#_从_2_0_升级"></a>从 2.0 升级</h4>
+<div class="sect4">
+<h5 id="_spring_boot_4_1"><a class="anchor" href="#_spring_boot_4_1"></a>Spring Boot 4.1</h5>
+<div class="paragraph">
+<p>依赖基线升级到 Spring Boot 4.1.0。请先完成 2.0 的升级说明，再升级到本版本。</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_移除_lockmarker"><a class="anchor" href="#_移除_lockmarker"></a>移除 LockMarker</h5>
+<div class="paragraph">
+<p><code>LockMarker</code> 已移除。基于该标记接入分布式锁的代码需要改为当前的锁工厂和 <code>@DistLock</code>。</p>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_新特性_4"><a class="anchor" href="#_新特性_4"></a>新特性</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>新增默认 RediSearch 连接工厂。</p>
+</li>
+<li>
+<p>动态数据源在配置缺失时会校验失败。</p>
+</li>
+<li>
+<p>修复 <code>RequestWrapper</code> 的字符集和请求头更新。</p>
+</li>
+<li>
+<p>修复 <code>DataBuffer</code> 的流处理和资源释放。</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_依赖升级_5"><a class="anchor" href="#_依赖升级_5"></a>依赖升级</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Spring Boot 4.1.0</p>
+</li>
+<li>
+<p>Redisson 4.5.0</p>
+</li>
+<li>
+<p>Fesod 2.0.2-incubating</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_2_0"><a class="anchor" href="#_2_0"></a>2.0</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_2_0_4"><a class="anchor" href="#_2_0_4"></a>2.0.4</h3>
+<div class="paragraph">
+<p>发布日期：2026-04-25<br>
+<a href="2.0.x/spring-boot-extension-2.0.4.html">查看 2.0.4 文档</a></p>
+</div>
+<div class="sect3">
+<h4 id="_从_2_0_3_升级"><a class="anchor" href="#_从_2_0_3_升级"></a>从 2.0.3 升级</h4>
+<div class="paragraph">
+<p>可以从 2.0.3 直接升级。</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_新特性_5"><a class="anchor" href="#_新特性_5"></a>新特性</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>修复获取真实 IP 的错误。</p>
+</li>
+<li>
+<p>修复发布到 Maven 时丢失版本信息的问题。</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_依赖升级_6"><a class="anchor" href="#_依赖升级_6"></a>依赖升级</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Spring Boot 4.0.6</p>
+</li>
+<li>
+<p>Redisson 4.3.1</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_2_0_3"><a class="anchor" href="#_2_0_3"></a>2.0.3</h3>
+<div class="paragraph">
+<p>发布日期：2026-03-23<br>
+<a href="2.0.x/spring-boot-extension-2.0.3.html">查看 2.0.3 文档</a></p>
+</div>
+<div class="sect3">
+<h4 id="_从_2_0_2_升级"><a class="anchor" href="#_从_2_0_2_升级"></a>从 2.0.2 升级</h4>
+<div class="sect4">
+<h5 id="_弃用_enumerationspliterator"><a class="anchor" href="#_弃用_enumerationspliterator"></a>弃用 EnumerationSpliterator</h5>
+<div class="paragraph">
+<p><code>EnumerationSpliterator</code> 已弃用。请改为使用 JDK 提供的枚举与流转换方式。</p>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_依赖升级_7"><a class="anchor" href="#_依赖升级_7"></a>依赖升级</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Spring Boot 4.0.4</p>
+</li>
+<li>
+<p>Redisson 4.3.0</p>
+</li>
+<li>
+<p>Yauaa 8.1.1</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_2_0_2"><a class="anchor" href="#_2_0_2"></a>2.0.2</h3>
+<div class="paragraph">
+<p>发布日期：2026-02-25<br>
+<a href="2.0.x/spring-boot-extension-2.0.2.html">查看 2.0.2 文档</a></p>
+</div>
+<div class="sect3">
+<h4 id="_从_2_0_1_升级"><a class="anchor" href="#_从_2_0_1_升级"></a>从 2.0.1 升级</h4>
+<div class="sect4">
+<h5 id="_fastexcel_切换为_fesod"><a class="anchor" href="#_fastexcel_切换为_fesod"></a>FastExcel 切换为 Fesod</h5>
+<div class="paragraph">
+<p>Excel 支持由 FastExcel 切换为 Apache Fesod。依赖 <code>fastexcel</code> 坐标或 FastExcel API 的项目需要改为 Fesod。</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_移除_traceenvironmentpostprocessor"><a class="anchor" href="#_移除_traceenvironmentpostprocessor"></a>移除 TraceEnvironmentPostProcessor</h5>
+<div class="paragraph">
+<p><code>TraceEnvironmentPostProcessor</code> 已移除。</p>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_依赖升级_8"><a class="anchor" href="#_依赖升级_8"></a>依赖升级</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Spring Boot 4.0.3</p>
+</li>
+<li>
+<p>Redisson 4.2.0</p>
+</li>
+<li>
+<p>Yauaa 8.1.0</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_2_0_1"><a class="anchor" href="#_2_0_1"></a>2.0.1</h3>
+<div class="paragraph">
+<p>发布日期：2026-01-23<br>
+<a href="2.0.x/spring-boot-extension-2.0.1.html">查看 2.0.1 文档</a></p>
+</div>
+<div class="sect3">
+<h4 id="_从_2_0_0_升级"><a class="anchor" href="#_从_2_0_0_升级"></a>从 2.0.0 升级</h4>
+<div class="sect4">
+<h5 id="_移除_pagehelper"><a class="anchor" href="#_移除_pagehelper"></a>移除 PageHelper</h5>
+<div class="paragraph">
+<p>本版本移除 <code>pagehelper-spring-boot</code>。分页需要改用项目自己的分页方案。</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_redisson_配置"><a class="anchor" href="#_redisson_配置"></a>Redisson 配置</h5>
+<div class="paragraph">
+<p>Redisson 的时间配置改为 <code>COMPOSITE</code>，配置文件中的 JSON 结构需要按新格式调整。</p>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_新特性_6"><a class="anchor" href="#_新特性_6"></a>新特性</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>限流增加异常处理器。</p>
+</li>
+<li>
+<p>修复一处循环调用导致的栈溢出。</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_依赖升级_9"><a class="anchor" href="#_依赖升级_9"></a>依赖升级</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Spring Boot 4.0.2</p>
+</li>
+<li>
+<p>Redisson 4.1.0</p>
+</li>
+<li>
+<p>Yauaa 8.0.0</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_2_0_0"><a class="anchor" href="#_2_0_0"></a>2.0.0</h3>
+<div class="paragraph">
+<p>发布日期：2025-12-19<br>
+<a href="2.0.x/spring-boot-extension-2.0.0.html">查看 2.0.0 文档</a></p>
+</div>
+<div class="sect3">
+<h4 id="_从_1_5_升级"><a class="anchor" href="#_从_1_5_升级"></a>从 1.5 升级</h4>
+<div class="sect4">
+<h5 id="_spring_boot_4_0"><a class="anchor" href="#_spring_boot_4_0"></a>Spring Boot 4.0</h5>
+<div class="paragraph">
+<p>依赖基线升级到 Spring Boot 4.0.1，并适配 4.0 的模块拆分。请先阅读 <a href="https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Release-Notes">Spring Boot 4.0 发布说明</a>，再升级本项目。</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_redisson_4"><a class="anchor" href="#_redisson_4"></a>Redisson 4</h5>
+<div class="paragraph">
+<p>Redisson 升级到 4.0.0。3.x 的配置类和客户端 API 不能原样保留，需要按 Redisson 4 的配置方式重写。</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_移除的支持"><a class="anchor" href="#_移除的支持"></a>移除的支持</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>移除 <code>DataInput</code> 和 Jackson <code>TokenBuffer</code> 的通用支持。</p>
+</li>
+<li>
+<p>移除内置的 JSqlParser 依赖。SQL 解析由使用方自行引入。</p>
+</li>
+<li>
+<p><code>TreeNode</code> 构建时必须提供 id。</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_新特性_7"><a class="anchor" href="#_新特性_7"></a>新特性</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>MyBatis Spring Boot 升级到 4.0.0。</p>
+</li>
+<li>
+<p>修复 <code>DelayStrategy</code> 序列化错误。</p>
+</li>
+<li>
+<p>修复请求头被错误添加的问题。</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_依赖升级_10"><a class="anchor" href="#_依赖升级_10"></a>依赖升级</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Spring Boot 4.0.1</p>
+</li>
+<li>
+<p>Redisson 4.0.0</p>
+</li>
+<li>
+<p>MyBatis Spring Boot 4.0.0</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_1_5"><a class="anchor" href="#_1_5"></a>1.5</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_1_5_5"><a class="anchor" href="#_1_5_5"></a>1.5.5</h3>
+<div class="paragraph">
+<p>发布日期：2025-10-24<br>
+<a href="1.5.x/spring-boot-extension-1.5.5.html">查看 1.5.5 文档</a></p>
+</div>
+<div class="sect3">
+<h4 id="_从_1_5_4_升级"><a class="anchor" href="#_从_1_5_4_升级"></a>从 1.5.4 升级</h4>
+<div class="sect4">
+<h5 id="_移除_java_util_date"><a class="anchor" href="#_移除_java_util_date"></a>移除 java.util.Date</h5>
+<div class="paragraph">
+<p>本版本移除对 <code>java.util.Date</code> 的支持。时间类型请使用 <code>java.time</code>。</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_包名调整"><a class="anchor" href="#_包名调整"></a>包名调整</h5>
+<div class="paragraph">
+<p><code>spring-extension-commons</code> 中原 <code>spring</code> 包调整为 <code>annotation</code> 包。直接引用旧包名的代码需要修改 import。</p>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_新特性_8"><a class="anchor" href="#_新特性_8"></a>新特性</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>增加 <code>DateTimeFormatter</code> 缓存。</p>
+</li>
+<li>
+<p>修复过期命令，以及类型为空时的错误。</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_依赖升级_11"><a class="anchor" href="#_依赖升级_11"></a>依赖升级</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Spring Boot 3.5.7</p>
+</li>
+<li>
+<p>Redisson 3.52.0</p>
+</li>
+<li>
+<p>LettuceMod 4.5.0</p>
+</li>
+<li>
+<p>Yauaa 7.32.0</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_1_5_4"><a class="anchor" href="#_1_5_4"></a>1.5.4</h3>
+<div class="paragraph">
+<p>发布日期：2025-09-19<br>
+<a href="1.5.x/spring-boot-extension-1.5.4.html">查看 1.5.4 文档</a></p>
+</div>
+<div class="sect3">
+<h4 id="_从_1_5_3_升级"><a class="anchor" href="#_从_1_5_3_升级"></a>从 1.5.3 升级</h4>
+<div class="paragraph">
+<p>可以从 1.5.3 直接升级。</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_新特性_9"><a class="anchor" href="#_新特性_9"></a>新特性</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>重构数据库发号实现。</p>
+</li>
+<li>
+<p>补充父类检测，并为相关类型增加泛型约束。</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_依赖升级_12"><a class="anchor" href="#_依赖升级_12"></a>依赖升级</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Spring Boot 3.5.6</p>
+</li>
+<li>
+<p>Redisson 3.51.0</p>
+</li>
+<li>
+<p>FastExcel 1.3.0</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_1_5_3"><a class="anchor" href="#_1_5_3"></a>1.5.3</h3>
+<div class="paragraph">
+<p>发布日期：2025-08-22<br>
+<a href="1.5.x/spring-boot-extension-1.5.3.html">查看 1.5.3 文档</a></p>
+</div>
+<div class="sect3">
+<h4 id="_从_1_5_2_升级"><a class="anchor" href="#_从_1_5_2_升级"></a>从 1.5.2 升级</h4>
+<div class="sect4">
+<h5 id="_oss_重命名为_storage"><a class="anchor" href="#_oss_重命名为_storage"></a>OSS 重命名为 Storage</h5>
+<div class="paragraph">
+<p>对象存储相关类型由 OSS 命名调整为 Storage。使用旧类型名的代码需要修改。</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_移除的入口"><a class="anchor" href="#_移除的入口"></a>移除的入口</h5>
+<div class="ulist">
+<ul>
+<li>
+<p>移除 <code>CuratorFactory</code>。Curator 客户端改为由自动配置直接提供。</p>
+</li>
+<li>
+<p>发号组件移除 <code>init</code> 方法，初始化改由容器生命周期完成。</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_新特性_10"><a class="anchor" href="#_新特性_10"></a>新特性</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>RediSearch 增加 Actuator 端点。</p>
+</li>
+<li>
+<p>修复 ClickHouse 升级后删除数据的返回值。</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_依赖升级_13"><a class="anchor" href="#_依赖升级_13"></a>依赖升级</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Spring Boot 3.5.5</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_1_5_2"><a class="anchor" href="#_1_5_2"></a>1.5.2</h3>
+<div class="paragraph">
+<p>发布日期：2025-07-25<br>
+<a href="1.5.x/spring-boot-extension-1.5.2.html">查看 1.5.2 文档</a></p>
+</div>
+<div class="sect3">
+<h4 id="_从_1_5_1_升级"><a class="anchor" href="#_从_1_5_1_升级"></a>从 1.5.1 升级</h4>
+<div class="sect4">
+<h5 id="_时间类型"><a class="anchor" href="#_时间类型"></a>时间类型</h5>
+<div class="paragraph">
+<p>日期处理由 <code>java.util.Date</code> 切换为 <code>LocalDateTime</code>。仍传入 <code>Date</code> 的调用需要转换。</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_模块与_jackson"><a class="anchor" href="#_模块与_jackson"></a>模块与 Jackson</h5>
+<div class="paragraph">
+<p>部分模块已重命名。Jackson 默认启用 <code>NON_NULL</code> 和 <code>JavaTimeModule</code>，序列化结果会忽略 null 字段，并按 Java Time 写出时间。</p>
+</div>
+<div class="paragraph">
+<p>通用异常类型已移除，捕获旧异常类型的代码需要改为具体异常。</p>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_新特性_11"><a class="anchor" href="#_新特性_11"></a>新特性</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>二维码增加 REST API 解析器。</p>
+</li>
+<li>
+<p><code>UserAgent</code> 增加 Builder。</p>
+</li>
+<li>
+<p>修复 <code>InterruptedException</code> 处理时未恢复中断标记的问题。</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_依赖升级_14"><a class="anchor" href="#_依赖升级_14"></a>依赖升级</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Spring Boot 3.5.4</p>
+</li>
+<li>
+<p>Curator 5.9.0</p>
+</li>
+<li>
+<p>MyBatis Spring Boot 3.0.5</p>
+</li>
+<li>
+<p>OkHttp 5.1.0</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_1_5_1"><a class="anchor" href="#_1_5_1"></a>1.5.1</h3>
+<div class="paragraph">
+<p>发布日期：2025-06-23<br>
+<a href="1.5.x/spring-boot-extension-1.5.1.html">查看 1.5.1 文档</a></p>
+</div>
+<div class="sect3">
+<h4 id="_从_1_5_0_升级"><a class="anchor" href="#_从_1_5_0_升级"></a>从 1.5.0 升级</h4>
+<div class="paragraph">
+<p>可以从 1.5.0 直接升级。MyBatis 扩展中有部分类重命名，直接引用这些类时需要修改 import。</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_新特性_12"><a class="anchor" href="#_新特性_12"></a>新特性</h4>
+<div class="ulist">
+<ul>
+<li>
+<p><code>spring-extension-context</code> 增加发号模块。</p>
+</li>
+<li>
+<p><code>RedissonClient</code> 按 Redisson 配置决定是否注册。</p>
+</li>
+<li>
+<p>Disruptor 的类路径扫描与 <code>DisruptorFactoryBean</code> 拆分职责。</p>
+</li>
+<li>
+<p>修复一处权限访问错误。</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_依赖升级_15"><a class="anchor" href="#_依赖升级_15"></a>依赖升级</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Spring Boot 3.5.3</p>
+</li>
+<li>
+<p>Redisson 3.50.0</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_1_5_0"><a class="anchor" href="#_1_5_0"></a>1.5.0</h3>
+<div class="paragraph">
+<p>发布日期：2025-05-29<br>
+<a href="1.5.x/spring-boot-extension-1.5.0.html">查看 1.5.0 文档</a></p>
+</div>
+<div class="sect3">
+<h4 id="_从_1_4_升级"><a class="anchor" href="#_从_1_4_升级"></a>从 1.4 升级</h4>
+<div class="sect4">
+<h5 id="_spring_boot_3_5"><a class="anchor" href="#_spring_boot_3_5"></a>Spring Boot 3.5</h5>
+<div class="paragraph">
+<p>依赖基线升级到 Spring Boot 3.5.0。</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_删除已弃用_api"><a class="anchor" href="#_删除已弃用_api"></a>删除已弃用 API</h5>
+<div class="paragraph">
+<p>1.4 中标记弃用的类和方法在本版本删除。<code>HttpServiceProxyFactoryCustomizer</code> 和 <code>Pair</code> 的部分方法在本版本标记弃用。</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_redisson_spring_data"><a class="anchor" href="#_redisson_spring_data"></a>Redisson Spring Data</h5>
+<div class="paragraph">
+<p><code>redisson-spring-data-34</code> 切换为 <code>redisson-spring-data-35</code>。</p>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_新特性_13"><a class="anchor" href="#_新特性_13"></a>新特性</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Redisson 增加可解析的配置类型。</p>
+</li>
+<li>
+<p><code>CuratorAutoConfiguration</code> 注册新的 Bean。</p>
+</li>
+<li>
+<p><code>BeanUtils</code> 增加 Map 转 Bean。</p>
+</li>
+<li>
+<p>移除 <code>setSerializationInclusion</code> 的统一设置。</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_依赖升级_16"><a class="anchor" href="#_依赖升级_16"></a>依赖升级</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Spring Boot 3.5.0</p>
+</li>
+<li>
+<p>Redisson 3.48.0</p>
+</li>
+<li>
+<p>Yauaa 7.31.0</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_1_4"><a class="anchor" href="#_1_4"></a>1.4</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_1_4_5"><a class="anchor" href="#_1_4_5"></a>1.4.5</h3>
+<div class="paragraph">
+<p>发布日期：2025-04-25<br>
+<a href="1.4.x/spring-boot-extension-1.4.5.html">查看 1.4.5 文档</a></p>
+</div>
+<div class="sect3">
+<h4 id="_从_1_4_4_升级"><a class="anchor" href="#_从_1_4_4_升级"></a>从 1.4.4 升级</h4>
+<div class="paragraph">
+<p>可以从 1.4.4 直接升级。</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_新特性_14"><a class="anchor" href="#_新特性_14"></a>新特性</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>新增 <code>MinIOConnectionDetails</code> 和 <code>ZookeeperConnectionDetails</code>，用于接入 Spring Boot 的连接详情。</p>
+</li>
+<li>
+<p>AOT 的工厂文件从 <code>SpringFactories</code> 中拆出，单独生成。</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_依赖升级_17"><a class="anchor" href="#_依赖升级_17"></a>依赖升级</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Spring Boot 3.4.5</p>
+</li>
+<li>
+<p>FastExcel 1.2.0</p>
+</li>
+<li>
+<p>Browscap 1.5.0</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_1_4_4"><a class="anchor" href="#_1_4_4"></a>1.4.4</h3>
+<div class="paragraph">
+<p>发布日期：2025-03-21<br>
+<a href="1.4.x/spring-boot-extension-1.4.4.html">查看 1.4.4 文档</a></p>
+</div>
+<div class="sect3">
+<h4 id="_从_1_4_3_升级"><a class="anchor" href="#_从_1_4_3_升级"></a>从 1.4.3 升级</h4>
+<div class="sect4">
+<h5 id="_集合类型配置"><a class="anchor" href="#_集合类型配置"></a>集合类型配置</h5>
+<div class="paragraph">
+<p><code>collectionType</code> 已弃用，请改用 <code>ListType</code> 和 <code>SetType</code>。</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_移除_resttemplate_支持"><a class="anchor" href="#_移除_resttemplate_支持"></a>移除 RestTemplate 支持</h5>
+<div class="paragraph">
+<p>本版本移除 RestTemplate 相关集成。HTTP 客户端请改用项目内的 WebClient 或 OkHttp 支持。</p>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_依赖升级_18"><a class="anchor" href="#_依赖升级_18"></a>依赖升级</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Spring Boot 3.4.4</p>
+</li>
+<li>
+<p>Redisson 3.45.1</p>
+</li>
+<li>
+<p>Curator 5.8.0</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_1_4_3"><a class="anchor" href="#_1_4_3"></a>1.4.3</h3>
+<div class="paragraph">
+<p>发布日期：2025-02-26<br>
+<a href="1.4.x/spring-boot-extension-1.4.3.html">查看 1.4.3 文档</a></p>
+</div>
+<div class="sect3">
+<h4 id="_从_1_4_2_升级"><a class="anchor" href="#_从_1_4_2_升级"></a>从 1.4.2 升级</h4>
+<div class="sect4">
+<h5 id="_useragent_改为接口"><a class="anchor" href="#_useragent_改为接口"></a>UserAgent 改为接口</h5>
+<div class="paragraph">
+<p><code>UserAgent</code> 由类改为接口。<code>new UserAgent</code> 以及依赖具体类的代码需要改为使用现有实现。</p>
+</div>
+<div class="paragraph">
+<p><code>isWrapperFor</code> 已弃用。</p>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_新特性_15"><a class="anchor" href="#_新特性_15"></a>新特性</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>修复 User-Agent 为空时的空指针。</p>
+</li>
+<li>
+<p>修复新版本 ClickHouse 的授权问题。</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_依赖升级_19"><a class="anchor" href="#_依赖升级_19"></a>依赖升级</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Spring Boot 3.4.3</p>
+</li>
+<li>
+<p>Redisson 3.45.0</p>
+</li>
+<li>
+<p>Yauaa 7.30.0</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_1_4_2"><a class="anchor" href="#_1_4_2"></a>1.4.2</h3>
+<div class="paragraph">
+<p>发布日期：2025-01-25<br>
+<a href="1.4.x/spring-boot-extension-1.4.2.html">查看 1.4.2 文档</a></p>
+</div>
+<div class="sect3">
+<h4 id="_从_1_4_1_升级"><a class="anchor" href="#_从_1_4_1_升级"></a>从 1.4.1 升级</h4>
+<div class="paragraph">
+<p>可以从 1.4.1 直接升级。</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_新特性_16"><a class="anchor" href="#_新特性_16"></a>新特性</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>修复 <code>ResolvableType</code> 无法识别泛型时 Jackson 转换失败的问题。</p>
+</li>
+<li>
+<p>修复 Redisson 读取到空配置的问题。</p>
+</li>
+<li>
+<p>修复部分自动装配在条件不满足时仍然生效的问题。</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_依赖升级_20"><a class="anchor" href="#_依赖升级_20"></a>依赖升级</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Spring Boot 3.4.2</p>
+</li>
+<li>
+<p>Redisson 3.43.0</p>
+</li>
+<li>
+<p>FastExcel 1.1.0</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_1_4_1"><a class="anchor" href="#_1_4_1"></a>1.4.1</h3>
+<div class="paragraph">
+<p>发布日期：2024-12-21<br>
+<a href="1.4.x/spring-boot-extension-1.4.1.html">查看 1.4.1 文档</a></p>
+</div>
+<div class="sect3">
+<h4 id="_从_1_4_0_升级"><a class="anchor" href="#_从_1_4_0_升级"></a>从 1.4.0 升级</h4>
+<div class="sect4">
+<h5 id="_移除的集成"><a class="anchor" href="#_移除的集成"></a>移除的集成</h5>
+<div class="paragraph">
+<p>本版本移除阿里云 OSS 和 RocketMQ 集成。使用这两部分的项目需要改为自己的客户端配置。</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_easyexcel_切换为_fastexcel"><a class="anchor" href="#_easyexcel_切换为_fastexcel"></a>EasyExcel 切换为 FastExcel</h5>
+<div class="paragraph">
+<p>Excel 支持由 EasyExcel 切换为 FastExcel。依赖 EasyExcel 注解和坐标的导入导出代码需要改为 FastExcel。</p>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_新特性_17"><a class="anchor" href="#_新特性_17"></a>新特性</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>新增 <code>AnnotationBeanDefinitionScanner</code>，用于扫描并注册 Bean。</p>
+</li>
+<li>
+<p>修复 <code>@TestComponent</code> 无法被 <code>@SpringBootApplication</code> 扫描的问题。</p>
+</li>
+<li>
+<p><code>RedisCodecs</code> 增加 JSON 编码。</p>
+</li>
+<li>
+<p>Aviator 增加多个 <code>FunctionLoader</code>。</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_依赖升级_21"><a class="anchor" href="#_依赖升级_21"></a>依赖升级</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Spring Boot 3.4.1</p>
+</li>
+<li>
+<p>Redisson 3.40.2</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_1_4_0"><a class="anchor" href="#_1_4_0"></a>1.4.0</h3>
+<div class="paragraph">
+<p>发布日期：2024-12-04<br>
+<a href="1.4.x/spring-boot-extension-1.4.0.html">查看 1.4.0 文档</a></p>
+</div>
+<div class="sect3">
+<h4 id="_从_1_3_升级"><a class="anchor" href="#_从_1_3_升级"></a>从 1.3 升级</h4>
+<div class="sect4">
+<h5 id="_spring_boot_3_4"><a class="anchor" href="#_spring_boot_3_4"></a>Spring Boot 3.4</h5>
+<div class="paragraph">
+<p>依赖基线升级到 Spring Boot 3.4.0。</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_删除_1_2_的弃用_api"><a class="anchor" href="#_删除_1_2_的弃用_api"></a>删除 1.2 的弃用 API</h5>
+<div class="paragraph">
+<p>1.2 中标记弃用的类在本版本删除。<code>GenericWrapper</code> 的部分方法在本版本标记弃用。</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_redisson_spring_data_2"><a class="anchor" href="#_redisson_spring_data_2"></a>Redisson Spring Data</h5>
+<div class="paragraph">
+<p>Redisson Spring Data 适配模块切换为 <code>redisson-spring-data-34</code>。</p>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_新特性_18"><a class="anchor" href="#_新特性_18"></a>新特性</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>重写雪花算法发号器。</p>
+</li>
+<li>
+<p>移除对 <code>commons-lang3</code> 的依赖。</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_依赖升级_22"><a class="anchor" href="#_依赖升级_22"></a>依赖升级</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Spring Boot 3.4.0</p>
+</li>
+<li>
+<p>Redisson 3.40.0</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div id="footer">
+<div id="footer-text">
+Version 2.1.4<br>
+Last updated 2026-12-19 10:25:40 +0800
+</div>
+</div>
+</div>
+  </div>
+</div>
+</body>
+</html>
