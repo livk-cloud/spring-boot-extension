@@ -158,7 +158,7 @@ implementation("io.github.livk-cloud:sequence-spring-boot-starter")
 
 ===== 注意事项
 
-数据库模式会自动创建 `sequence_range` 表，并通过乐观更新获取下一段区间；业务名长度需 `<= 32`。 +
+数据库模式会自动创建 `sequence_range` 表，并通过乐观更新获取下一段区间；业务名最长 32 个字符。 +
 Redis 模式会使用 `x_sequence_` 前缀生成 key。部署多实例时，所有实例必须连接同一套数据库或 Redis，才能保证全局递增。 +
 不要在已有业务数据后随意切换 `db` 与 `redis`：两端计数器独立，直接切换可能复用已发放 ID，需先迁移计数器。 +
 雪花算法不依赖外部存储，业务名不会拆成独立号段；未配置 `machine-id` 时会按主机推导，生产环境仍建议为每个实例显式配置不同的 `data-center-id` / `machine-id`。
